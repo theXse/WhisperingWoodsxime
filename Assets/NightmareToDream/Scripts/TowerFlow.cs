@@ -203,7 +203,7 @@ namespace NightmareToDream
             // 2. Shake.
             yield return Practice($"Spell practice 2 of {n}", "<b>Shake</b> your wand, quick, up and down.", SpiritGuide.Gesture.Shake, "Shake the wand", 20f,
                 () => rig != null && (rig.RightShaking || rig.LeftShaking),
-                () => { if (w != null) w.Flare(2.5f); Fx.Play2D(ProceduralAudio.Chime, 0.4f, 1.5f); });
+                () => { if (w != null) w.Flare(2.5f); { var c_p_Spell_Shake = ProceduralAudio.Slot("Spell_Shake", ProceduralAudio.Chime, 1.5f, out var p_Spell_Shake); Fx.Play2D(c_p_Spell_Shake, 0.4f, p_Spell_Shake); } });
 
             // 3. Point, then shake: lift. Forgiving: the book lights up while it's aimed at, and a shake
             // counts if it was aimed at a moment ago (shaking moves the wand off target).
@@ -310,7 +310,7 @@ namespace NightmareToDream
             if (success)
             {
                 consequence?.Invoke();
-                Fx.Play2D(ProceduralAudio.Chirp, 0.5f, 1.4f);
+                { var c_p_Spell_Success = ProceduralAudio.Slot("Spell_Success", ProceduralAudio.Chirp, 1.4f, out var p_Spell_Success); Fx.Play2D(c_p_Spell_Success, 0.5f, p_Spell_Success); }
                 PlayerRig.Haptic(0, 0.25f, 0.08f);
                 yield return Pacing.Wait(1.4f);
             }
@@ -374,7 +374,7 @@ namespace NightmareToDream
             spot.position = rig.Head.position + fwd * 0.8f + Vector3.Cross(Vector3.up, fwd) * -0.3f + Vector3.down * 0.1f;
             pip.FlyTo(spot, 1.5f);
             yield return new WaitForSeconds(1.6f);
-            Fx.PlayAt(ProceduralAudio.Hoot, pip.transform.position, 0.6f, 1f, 1.2f);
+            { var c_p_Pip_Arrive = ProceduralAudio.Slot("Pip_Arrive", ProceduralAudio.Hoot, 1.2f, out var p_Pip_Arrive); Fx.PlayAt(c_p_Pip_Arrive, pip.transform.position, 0.6f, 1f, p_Pip_Arrive); }
             yield return new WaitForSeconds(2.5f);
             if (windowSill != null) pip.FlyTo(windowSill, 2f);
             Destroy(spot.gameObject, 3f);

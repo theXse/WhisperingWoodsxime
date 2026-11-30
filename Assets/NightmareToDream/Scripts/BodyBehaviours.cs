@@ -40,7 +40,7 @@ namespace NightmareToDream
 
         void Start()
         {
-            drone = Fx.Loop(gameObject, ProceduralAudio.Drone, 0f);
+            drone = Fx.Loop(gameObject, ProceduralAudio.Slot("Dance_Nightmare", ProceduralAudio.Drone), 0f);
         }
 
         void Update()
@@ -55,10 +55,13 @@ namespace NightmareToDream
             if (rig.IsCalling && callTimer <= 0f)
             {
                 callTimer = callCooldown;
+                // The player's own whistle: only if a sound file exists (none before).
+                var whistle = ProceduralAudio.File(dream ? "Whistle_Dream" : "Whistle_Nightmare");
+                if (whistle != null) Fx.Play2D(whistle, 0.6f);
                 if (dream)
                 {
                     foreach (var c in Creature.All) c.OnCalled();
-                    Fx.Play2D(ProceduralAudio.Chirp, 0.5f);
+                    { var c_p_Call_Dream = ProceduralAudio.Slot("Call_Dream", ProceduralAudio.Chirp, 1f, out var p_Call_Dream); Fx.Play2D(c_p_Call_Dream, 0.5f, p_Call_Dream); }
                 }
                 else if (Stalker.Instance != null && Stalker.Instance.active)
                 {

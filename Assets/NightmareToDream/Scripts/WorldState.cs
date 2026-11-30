@@ -84,6 +84,8 @@ namespace NightmareToDream
         public Color dreamSunColor = new Color(1f, 0.95f, 0.84f);
         [Tooltip("Birdsong in the dream (0 = off).")]
         public float dreamBirdsong = 0.22f;
+        [Tooltip("Volume of the nightmare woods bed (Resources/Audio/AMB_Nightmare), if that file exists.")]
+        public float nightmareAmbience = 0.4f;
         [Tooltip("How far the camera draws, in metres (fog hides what lies beyond).")]
         public float viewDistance = 160f;
         public Light moon;
@@ -106,7 +108,7 @@ namespace NightmareToDream
         float strideLeft;
         bool hasStepHead;
 
-        AudioSource breathing, heart, birds;
+        AudioSource breathing, heart, birds, nightBed;
         AudioLowPassFilter lowPass;
         Renderer vignette;
         Material vignetteMat;
@@ -139,7 +141,10 @@ namespace NightmareToDream
             }
             breathing = Fx.Loop(gameObject, ProceduralAudio.Breathing, 0f);
             heart = Fx.Loop(gameObject, ProceduralAudio.Heartbeat, 0f);
-            birds = Fx.Loop(gameObject, ProceduralAudio.Birdsong, 0f);
+            birds = Fx.Loop(gameObject, ProceduralAudio.Slot("AMB_Dream", ProceduralAudio.Birdsong), 0f);
+            // The nightmare woods had no bed of their own: only if a file exists.
+            var nightFile = ProceduralAudio.File("AMB_Nightmare");
+            if (nightFile != null) nightBed = Fx.Loop(gameObject, nightFile, 0f);
             if (rig != null && rig.Head.GetComponent<Camera>() != null) rig.Head.GetComponent<Camera>().farClipPlane = viewDistance;
 
             ApplyMappings(current);
@@ -191,7 +196,7 @@ namespace NightmareToDream
         IEnumerator Transform()
         {
             transforming = true;
-            Fx.Play2D(ProceduralAudio.Chime, 0.9f, 0.7f);
+            { var c_p_Transition_ToDream = ProceduralAudio.Slot("Transition_ToDream", ProceduralAudio.Chime, 0.7f, out var p_Transition_ToDream); Fx.Play2D(c_p_Transition_ToDream, 0.9f, p_Transition_ToDream); }
             if (ScreenFader.Instance != null) yield return ScreenFader.Instance.FadeTo(1f, 0.6f, Color.white);
             else yield return new WaitForSeconds(0.6f);
 
@@ -242,6 +247,7 @@ namespace NightmareToDream
                 moon.color = Color.Lerp(nightmareMoonColor, dreamSunColor, blend);
             }
             if (birds != null) birds.volume = dreamBirdsong * blend * blend;
+            if (nightBed != null) nightBed.volume = nightmareAmbience * fearSelf;
             var cam = PlayerRig.Instance != null ? PlayerRig.Instance.Head.GetComponent<Camera>() : null;
             if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = RenderSettings.fogColor; }
             if (vignetteMat != null)
@@ -288,10 +294,10 @@ namespace NightmareToDream
             strideLeft -= moved;
             if (strideLeft > 0f) return;
             strideLeft = dream ? dreamStride : nightmareStride;
-            if (dream) Fx.Play2D(ProceduralAudio.Footstep, 0.1f, UnityEngine.Random.Range(1.4f, 1.6f));
+            if (dream) { var c_p_Step_Dream = ProceduralAudio.Slot("Step_Dream", ProceduralAudio.Footstep, UnityEngine.Random.Range(1.4f, 1.6f), out var p_Step_Dream); Fx.Play2D(c_p_Step_Dream, 0.1f, p_Step_Dream); }
             else
             {
-                Fx.Play2D(ProceduralAudio.Footstep, 0.38f, UnityEngine.Random.Range(0.6f, 0.7f));
+                { var c_p_Step_Nightmare = ProceduralAudio.Slot("Step_Nightmare", ProceduralAudio.Footstep, UnityEngine.Random.Range(0.6f, 0.7f), out var p_Step_Nightmare); Fx.Play2D(c_p_Step_Nightmare, 0.38f, p_Step_Nightmare); }
                 PlayerRig.Haptic(0, 0.18f, 0.05f);
             }
         }

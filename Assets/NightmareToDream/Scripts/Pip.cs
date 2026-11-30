@@ -58,7 +58,7 @@ namespace NightmareToDream
             {
                 if (Instance == null) return;
                 Instance.lastSaid = Time.time;
-                Fx.PlayAt(ProceduralAudio.Chirp, Instance.transform.position, 0.35f, 0.6f, Random.Range(1.3f, 1.6f));
+                { var c_p_Pip_Speak = ProceduralAudio.Slot("Pip_Speak", ProceduralAudio.Chirp, Random.Range(1.3f, 1.6f), out var p_Pip_Speak); Fx.PlayAt(c_p_Pip_Speak, Instance.transform.position, 0.35f, 0.6f, p_Pip_Speak); }
             });
         }
 
@@ -69,7 +69,7 @@ namespace NightmareToDream
             {
                 if (Instance == null) return;
                 Instance.lastSaid = Time.time;
-                Fx.PlayAt(ProceduralAudio.Chirp, Instance.transform.position, 0.3f, 0.6f, 1.8f);
+                { var c_p_Pip_Hint = ProceduralAudio.Slot("Pip_Hint", ProceduralAudio.Chirp, 1.8f, out var p_Pip_Hint); Fx.PlayAt(c_p_Pip_Hint, Instance.transform.position, 0.3f, 0.6f, p_Pip_Hint); }
             });
         }
 
@@ -82,14 +82,14 @@ namespace NightmareToDream
         public void DemonstrateWhistle()
         {
             whistleShow = 1.6f;
-            Fx.PlayAt(ProceduralAudio.Chirp, transform.position, 0.55f, 0.8f, 2.2f);
+            { var c_p_Pip_Whistle_1 = ProceduralAudio.Slot("Pip_Whistle_1", ProceduralAudio.Chirp, 2.2f, out var p_Pip_Whistle_1); Fx.PlayAt(c_p_Pip_Whistle_1, transform.position, 0.55f, 0.8f, p_Pip_Whistle_1); }
             StartCoroutine(SecondWhistle());
         }
 
         IEnumerator SecondWhistle()
         {
             yield return new WaitForSeconds(0.45f);
-            Fx.PlayAt(ProceduralAudio.Chirp, transform.position, 0.55f, 0.8f, 2.6f);
+            { var c_p_Pip_Whistle_2 = ProceduralAudio.Slot("Pip_Whistle_2", ProceduralAudio.Chirp, 2.6f, out var p_Pip_Whistle_2); Fx.PlayAt(c_p_Pip_Whistle_2, transform.position, 0.55f, 0.8f, p_Pip_Whistle_2); }
         }
 
         public void FlyTo(Transform target, float seconds = 2.5f)

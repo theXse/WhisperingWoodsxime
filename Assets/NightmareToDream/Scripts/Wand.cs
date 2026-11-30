@@ -88,7 +88,7 @@ namespace NightmareToDream
             Glowflies++;
             Energy = 1f;
             sleepyClock = 0f;
-            Fx.Play2D(ProceduralAudio.Chime, 0.35f, 1.4f + Glowflies * 0.08f);
+            { var c_p_Glowfly_Catch = ProceduralAudio.Slot("Glowfly_Catch", ProceduralAudio.Chime, 1.4f + Glowflies * 0.08f, out var p_Glowfly_Catch, keepPitch: true); Fx.Play2D(c_p_Glowfly_Catch, 0.35f, p_Glowfly_Catch); }
             Fx.Burst(tip.position, new Color(1f, 0.95f, 0.5f), 18, 0.6f, 0.025f);
             if (!IsLit && Glowflies >= glowfliesNeeded)
             {
@@ -103,7 +103,7 @@ namespace NightmareToDream
             if (Runes >= 3) return;
             Runes++;
             Fx.Burst(tip.position, new Color(0.7f, 0.9f, 1f), 50, 1.4f, 0.04f, 1.5f);
-            Fx.Play2D(ProceduralAudio.Chime, 0.7f, 1f + Runes * 0.15f);
+            { var c_p_Rune_Collect = ProceduralAudio.Slot("Rune_Collect", ProceduralAudio.Chime, 1f + Runes * 0.15f, out var p_Rune_Collect, keepPitch: true); Fx.Play2D(c_p_Rune_Collect, 0.7f, p_Rune_Collect); }
         }
 
         float flare;
@@ -151,7 +151,7 @@ namespace NightmareToDream
                         Energy = 1f;
                         sleepyClock = 0f;
                         Fx.Burst(tip.position, new Color(1f, 0.95f, 0.5f), 25, 1f, 0.03f);
-                        Fx.Play2D(ProceduralAudio.Chime, 0.3f, 1.8f);
+                        { var c_p_Wand_Wake = ProceduralAudio.Slot("Wand_Wake", ProceduralAudio.Chime, 1.8f, out var p_Wand_Wake); Fx.Play2D(c_p_Wand_Wake, 0.3f, p_Wand_Wake); }
                         if (fadingAnnounced && !wokenOnce)
                         {
                             wokenOnce = true;

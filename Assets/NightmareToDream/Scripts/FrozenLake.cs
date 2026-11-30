@@ -89,7 +89,7 @@ namespace NightmareToDream
             IsSpring = true;
             // Ice cracking first, then running water and birdsong.
             Fx.PlayAt(ProceduralAudio.IceCrack, transform.position, 1f, 0.4f, 1f);
-            Fx.Play2D(ProceduralAudio.Chime, 0.7f, 0.8f);
+            { var c_p_Lake_Thaw = ProceduralAudio.Slot("Lake_Thaw", ProceduralAudio.Chime, 0.8f, out var p_Lake_Thaw); Fx.Play2D(c_p_Lake_Thaw, 0.7f, p_Lake_Thaw); }
             StartCoroutine(MoreCracks());
             var petals = Fx.Rain(transform, new Color(1f, 0.75f, 0.85f), new Vector3(30f, 1f, 22f), 220f, 0.06f, 0.06f);
             petals.transform.localPosition = new Vector3(0, 7f, 0);
