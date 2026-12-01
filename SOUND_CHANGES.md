@@ -36,7 +36,7 @@ Unity import: long loops (AMB_*, Waltz, DreamWaltz, Stream, Crackle, Wind) → L
 ### `WorldState.cs`
 - New nightmare ambience bed: if `AMB_Nightmare` exists it loops, volume `nightmareAmbience * fearSelf` (fades out in the dream). There was no nightmare bed before.
 - Dream bed uses slot `AMB_Dream` (was the 7 s `Birdsong`).
-- **Two heartbeats:** optional `Heartbeat_Fear` loop. As `Fear` rises it crossfades from `Heartbeat` (calm) to `Heartbeat_Fear` (equal-power, smoothstep). Both share pitch (`Bpm/60`) and are kept on the same beat (`timeSamples` sync). Without the file, behaviour is unchanged.
+- **Heartbeat only with fear:** optional `Heartbeat_Fear` loop. If it exists, the nightmare has no heartbeat while calm: `Heartbeat_Fear` fades in with `Fear` (smoothstep) and `Heartbeat` is muted in the woods (it is still used when falling asleep in the tower). Both share pitch (`Bpm/60`) and are kept on the same beat (`timeSamples` sync). Without the file, behaviour is unchanged.
 - Footsteps use slots `Step_Nightmare` / `Step_Dream` (so the variants above apply).
 
 ### Call sites switched to named slots (one file per use)
@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: no heartbeat while calm in the nightmare; only `Heartbeat_Fear`, fading in with fear.
 - 2026-12-01: merged upstream/main (teammate update of 1 Dec, incl. audio recovery `KeepPlaying`/`AudioCheck`). Only conflict: `WoodsFlow.cs` TrueWizard line (kept the `TrueWizard` slot + the new `Badges.Award(..., true)`). File-based clips work with the recovery (they keep their data; loops via `Fx.Loop` are re-started).
 - 2026-12-01: restingBpm 68 → 52 (scene WhisperingWoods + script default).
 - 2026-12-01: variants for steps (8+8) and stalker hooves (6); double heartbeat (calm/fear); new AMB_Nightmare (designed in Ableton by Ximena); git no longer tracks WAVs (they go in the zip).

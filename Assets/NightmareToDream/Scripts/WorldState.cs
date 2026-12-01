@@ -275,11 +275,12 @@ namespace NightmareToDream
             {
                 float hv = Mathf.Lerp(0.12f, 0.55f, Fear) * fearSelf;
                 float mixFear = heartFear != null ? Mathf.SmoothStep(0f, 1f, Fear) : 0f;
-                heart.volume = hv * Mathf.Sqrt(1f - mixFear);
+                // With a fear heartbeat file there is no heartbeat while calm: it fades in with fear (design choice, Dec 1).
+                heart.volume = heartFear != null ? 0f : hv;
                 heart.pitch = Bpm / 60f;
                 if (heartFear != null)
                 {
-                    heartFear.volume = hv * Mathf.Sqrt(mixFear);
+                    heartFear.volume = hv * mixFear;
                     heartFear.pitch = heart.pitch;
                     if (heartFear.timeSamples != heart.timeSamples && Mathf.Abs(heartFear.timeSamples - heart.timeSamples) > 2400)
                         heartFear.timeSamples = heart.timeSamples;   // keep both loops on the same beat
