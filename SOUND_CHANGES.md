@@ -78,3 +78,7 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - 2026-12-01: restingBpm 68 → 52 (scene WhisperingWoods + script default).
 - 2026-12-01: variants for steps (8+8) and stalker hooves (6); double heartbeat (calm/fear); new AMB_Nightmare (designed in Ableton by Ximena); git no longer tracks WAVs (they go in the zip).
 - 2026-11-30: file override system, 60 named slots, nightmare ambience bed, README.
+
+### Pip_Mumble (2026-12-01)
+- New `Pip_Mumble.wav`: Xime's "whispering owl" recording (Ableton), HP 120 Hz, made into a seamless 11.1 s loop, normalized.
+- Played by `Pip.Mumble()` (already in Pip.cs) under every Pip line: loop, random start, volume 0.16, spatial 0.3, fade in/out.
