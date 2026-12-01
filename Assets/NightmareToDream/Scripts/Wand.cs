@@ -105,7 +105,7 @@ namespace NightmareToDream
                 // Or one Glowfly_Catch file: each glowfly climbs a major scale from the file's own pitch (do re mi fa sol, then up).
                 // Without it: the old generated chime, rising 0.08 per glowfly.
                 // Designed notes win: Glowfly_Catch_1 .. _5 are played in order (one per glowfly), at their own pitch.
-                var c_p_Glowfly_Catch = ProceduralAudio.Variant("Glowfly_Catch", Glowflies - 1);
+                var c_p_Glowfly_Catch = ProceduralAudio.Variant("Glowfly_Catch", Mathf.Clamp(Glowflies - 1, 0, 4));
                 float p_Glowfly_Catch = 1f;
                 if (c_p_Glowfly_Catch == null)
                 {
