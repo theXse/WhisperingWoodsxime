@@ -74,6 +74,8 @@ These used to share one generated sound. Each now has its own file name. A slot 
 
 | File | What happens | How |
 | --- | --- | --- |
+| `Heartbeat_Fear` | Nightmare: a second heartbeat that crossfades in as fear rises (calm `Heartbeat` fades out) | loop, 2D, **exactly 1 s**, same rules as `Heartbeat` |
+| `<slot>_1` … `<slot>_8` | Variants: for `Step_Nightmare`, `Step_Dream`, `Stalker_Hoof` (and any one-shot slot) the game picks one at random, never the same twice in a row | one-shot |
 | `Whistle_Nightmare` | Your own whistle in the nightmare (hand at mouth) | one-shot, 2D |
 | `Whistle_Dream` | Your own whistle in the dream | one-shot, 2D |
 | `Grab` | Grabbing anything | one-shot, 2D |

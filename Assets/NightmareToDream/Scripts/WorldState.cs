@@ -108,7 +108,7 @@ namespace NightmareToDream
         float strideLeft;
         bool hasStepHead;
 
-        AudioSource breathing, heart, birds, nightBed;
+        AudioSource breathing, heart, heartFear, birds, nightBed;
         AudioLowPassFilter lowPass;
         Renderer vignette;
         Material vignetteMat;
@@ -141,6 +141,10 @@ namespace NightmareToDream
             }
             breathing = Fx.Loop(gameObject, ProceduralAudio.Breathing, 0f);
             heart = Fx.Loop(gameObject, ProceduralAudio.Heartbeat, 0f);
+            // Optional second heartbeat for high fear (Resources/Audio/Heartbeat_Fear): crossfades in as fear rises.
+            // Same 1 s length and pitch as Heartbeat, started together, so both stay on the same beat.
+            var fearBeat = ProceduralAudio.File("Heartbeat_Fear");
+            if (fearBeat != null) heartFear = Fx.Loop(gameObject, fearBeat, 0f);
             birds = Fx.Loop(gameObject, ProceduralAudio.Slot("AMB_Dream", ProceduralAudio.Birdsong), 0f);
             // The nightmare woods had no bed of their own: only if a file exists.
             var nightFile = ProceduralAudio.File("AMB_Nightmare");
@@ -269,8 +273,17 @@ namespace NightmareToDream
             }
             if (heart != null)
             {
-                heart.volume = Mathf.Lerp(0.12f, 0.55f, Fear) * fearSelf;
+                float hv = Mathf.Lerp(0.12f, 0.55f, Fear) * fearSelf;
+                float mixFear = heartFear != null ? Mathf.SmoothStep(0f, 1f, Fear) : 0f;
+                heart.volume = hv * Mathf.Sqrt(1f - mixFear);
                 heart.pitch = Bpm / 60f;
+                if (heartFear != null)
+                {
+                    heartFear.volume = hv * Mathf.Sqrt(mixFear);
+                    heartFear.pitch = heart.pitch;
+                    if (heartFear.timeSamples != heart.timeSamples && Mathf.Abs(heartFear.timeSamples - heart.timeSamples) > 2400)
+                        heartFear.timeSamples = heart.timeSamples;   // keep both loops on the same beat
+                }
             }
             if (WitchAvatar.Instance != null) WitchAvatar.Instance.SetSelf(blend);
         }
