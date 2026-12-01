@@ -45,7 +45,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 
 ## Audio constraints worth knowing (from the code)
 - Nightmare: a low-pass on the player's head cuts everything above 900 Hz (`WorldState.nightmareLowPass`). Hiding turns the AudioListener down to 3 %.
-- `Heartbeat` / `Heartbeat_Fear`: exactly 1 s, one lub-dub; the code sets BPM by pitch (52→125; resting lowered from 68 to 52 for a calmer start).
+- `Heartbeat_Fear`: exactly 1 s, one lub-dub (`Heartbeat` is 1.5 s: tower only); the code sets BPM by pitch (52→125; resting lowered from 68 to 52 for a calmer start).
 - Music (`Waltz`, `DreamWaltz`): 100 BPM, 3/4 (trees sway to `DreamBpm`).
 - The game is played with headphones.
 
@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: `Heartbeat` (now only heard when falling asleep in the tower) is 1.5 s long = 40 BPM, slower, no pitch change. In the woods it is muted while `Heartbeat_Fear` exists.
 - 2026-12-01: no heartbeat while calm in the nightmare; only `Heartbeat_Fear`, fading in with fear.
 - 2026-12-01: merged upstream/main (teammate update of 1 Dec, incl. audio recovery `KeepPlaying`/`AudioCheck`). Only conflict: `WoodsFlow.cs` TrueWizard line (kept the `TrueWizard` slot + the new `Badges.Award(..., true)`). File-based clips work with the recovery (they keep their data; loops via `Fx.Loop` are re-started).
 - 2026-12-01: restingBpm 68 → 52 (scene WhisperingWoods + script default).
