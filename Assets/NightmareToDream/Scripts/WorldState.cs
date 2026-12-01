@@ -39,6 +39,9 @@ namespace NightmareToDream
 
         public World current = World.Nightmare;
         [Range(0, 1)] public float blend;
+        [Tooltip("Seconds the nightmare low-pass takes to open fully after the change to dream (slower than the visual blend).")]
+        public float filterOpenSeconds = 9f;
+        float filterBlend;
 
         [Header("VS1: the nightmare self")]
         public float nightmareMoveSpeed = 1.0f;
@@ -240,7 +243,10 @@ namespace NightmareToDream
         void ApplyPerception()
         {
             float fearSelf = 1f - blend;
-            if (lowPass != null) lowPass.cutoffFrequency = Mathf.Lerp(nightmareLowPass, 22000f, blend * blend);
+            // The filter opens more slowly than the picture, so the dream's brightness arrives gradually.
+            filterBlend = blend <= 0f ? 0f : Mathf.MoveTowards(filterBlend, blend, Time.deltaTime / Mathf.Max(0.1f, filterOpenSeconds));
+            float fk = Mathf.SmoothStep(0f, 1f, filterBlend);
+            if (lowPass != null) lowPass.cutoffFrequency = Mathf.Lerp(nightmareLowPass, 22000f, fk * fk);
             RenderSettings.fogDensity = Mathf.Lerp(nightmareFogDensity, dreamFogDensity, blend);
             RenderSettings.fogColor = Color.Lerp(nightmareFog, dreamFog, blend);
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
