@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: `AmbientCalls.cs`: nightmare bush rustle with files plays slower at a random speed (pitch 0.65–0.9) and quieter (0.3 instead of 0.5).
 - 2026-12-01: `AmbientCalls` gaps 4–9 s → 10–20 s (dream doubles: 20–40 s); bush rustles darker (4 variants `Bush_Rustle_1..4`).
 - 2026-12-01: `nightmareLowPass` 900 → 2500 Hz (scene + script default). Keeps the muffled nightmare and the opening into the dream, without flattening the sound design.
 - 2026-12-01: `Shrine.cs`: with a `Rune_Place` file, the 3 runes rise a whole tone each (pitch 1, 1.12, 1.26) instead of 0.9/1.1/1.3.
