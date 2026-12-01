@@ -82,3 +82,8 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 ### Pip_Mumble (2026-12-01)
 - New `Pip_Mumble.wav`: Xime's "whispering owl" recording (Ableton), HP 120 Hz, made into a seamless 12.8 s loop (v2: Xime re-recorded it, less metallic), normalized.
 - Played by `Pip.Mumble()` (already in Pip.cs) under every Pip line: loop, random start, volume 0.16, spatial 0.3, fade in/out.
+
+### Nightmare mix after first Quest test (2026-12-01)
+- `AMB_Nightmare.wav` v3: Xime's bass bed + soft saturation (harmonics so the bass reads on small speakers/headphones) + passing wind gusts that move left↔right (every ~15–22 s, reverb) + a quiet forest bed. RMS -18.6 dB (was ~-27).
+- `WorldState.nightmareAmbience` 0.4 → 0.9 (the bed was ~-35 dB effective in-game: "falta un ambiente").
+- Breathing no longer constant: volume follows fear (silent below fear 0.35, full at 0.8). `Breathing.wav` low-passed at 2.8 kHz (was "metallic").

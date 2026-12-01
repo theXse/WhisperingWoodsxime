@@ -88,7 +88,7 @@ namespace NightmareToDream
         [Tooltip("Birdsong in the dream (0 = off).")]
         public float dreamBirdsong = 0.22f;
         [Tooltip("Volume of the nightmare woods bed (Resources/Audio/AMB_Nightmare), if that file exists.")]
-        public float nightmareAmbience = 0.4f;
+        public float nightmareAmbience = 0.9f;
         [Tooltip("How far the camera draws, in metres (fog hides what lies beyond).")]
         public float viewDistance = 160f;
         public Light moon;
@@ -274,7 +274,7 @@ namespace NightmareToDream
             }
             if (breathing != null)
             {
-                breathing.volume = 0.3f * fearSelf * Mathf.Lerp(0.6f, 1f, Fear) * (HideController.IsHidden ? 0.6f : 1f);
+                breathing.volume = 0.3f * fearSelf * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.35f, 0.8f, Fear)) * (HideController.IsHidden ? 0.6f : 1f);
                 breathing.pitch = Mathf.Lerp(0.9f, 1.25f, Fear);
             }
             if (heart != null)
