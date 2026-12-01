@@ -61,7 +61,7 @@ namespace NightmareToDream
         {
             Pacing.Scale = storyPace;
             fire = Fx.Loop(gameObject, ProceduralAudio.Crackle, 0.18f);
-            wind = Fx.Loop(gameObject, ProceduralAudio.Wind, 0.07f);
+            wind = Fx.Loop(gameObject, ProceduralAudio.Wind, 0.14f);
             if (Morning) fire.volume = 0f; // the fire died away in the night
             if (wand != null) wand.selectEntered.AddListener(OnWandTaken);
             RenderSettings.fog = false;
@@ -530,7 +530,7 @@ namespace NightmareToDream
                 if (stars != null) stars.SetVisible(1f - k);
                 heart.volume = Mathf.Lerp(0f, 0.5f, k);
                 fire.volume = Mathf.Lerp(0.18f, 0f, k);
-                wind.volume = Mathf.Lerp(0.07f, 0f, k);
+                wind.volume = Mathf.Lerp(0.14f, 0f, k);
                 yield return null;
             }
             SceneManager.LoadScene(woodsScene);
