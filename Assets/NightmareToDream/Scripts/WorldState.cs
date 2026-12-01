@@ -256,7 +256,7 @@ namespace NightmareToDream
                 moon.intensity = Mathf.Lerp(nightmareMoon, dreamMoon, blend);
                 moon.color = Color.Lerp(nightmareMoonColor, dreamSunColor, blend);
             }
-            if (birds != null) birds.volume = dreamBirdsong * blend * blend;
+            if (birds != null) birds.volume = dreamBirdsong * Mathf.Sqrt(blend);   // birds arrive right after the flash
             if (nightBed != null) nightBed.volume = nightmareAmbience * fearSelf;
             var cam = PlayerRig.Instance != null ? PlayerRig.Instance.Head.GetComponent<Camera>() : null;
             if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = RenderSettings.fogColor; }

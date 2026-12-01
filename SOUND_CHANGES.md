@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: dream birds (`AMB_Dream`) come in right after the flash (`dreamBirdsong * sqrt(blend)` instead of `blend²`). `Transition_ToDream` = "apparition" (Freesound, Sclolex, CC0).
 - 2026-12-01: nightmare footsteps less frequent: `nightmareStride` 0.7 → 1.0 m (scene + script).
 - 2026-12-01: nightmare footsteps quieter (`Step_Nightmare` volume 0.38 → 0.24).
 - 2026-12-01: `WorldState.cs`: the nightmare low-pass opens slowly after the change to dream (`filterOpenSeconds` = 9 s, smoothstep), independent of the 3 s visual blend. New `Transition_ToDream` built from Ximena's bell.
