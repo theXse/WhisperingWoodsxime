@@ -4,7 +4,7 @@ Drop a sound file here (WAV, 48 kHz, 24 bit) named **exactly** as below, without
 
 Unity rules: mono for anything marked 3D (Unity places it in space); loops must loop cleanly (cut at zero crossings, no click at the edge). In Unity's import settings, set long loops (ambiences, music) to *Streaming* and short sounds to *Decompress On Load*.
 
-**The nightmare filters everything.** In the nightmare, a low-pass filter on the player's head cuts all sound above 900 Hz (`WorldState.nightmareLowPass`), and hiding in a bush turns the whole game down. Design nightmare sounds knowing this, or raise that value in the Woods scene.
+**The nightmare filters everything.** In the nightmare, a low-pass filter on the player's head cuts all sound above 2500 Hz (`WorldState.nightmareLowPass`), and hiding in a bush turns the whole game down. Design nightmare sounds knowing this, or raise that value in the Woods scene.
 
 ## A. Replace a generated sound (same name, every use)
 

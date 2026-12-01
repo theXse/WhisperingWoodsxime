@@ -111740,7 +111740,7 @@ MonoBehaviour:
   nightmareTurnAmount: 30
   nightmareTurnDelay: 0.7
   nightmareStride: 0.7
-  nightmareLowPass: 900
+  nightmareLowPass: 2500
   nightmareVignette: 1
   nightmareClearAngle: 15
   nightmareDarkAngle: 34

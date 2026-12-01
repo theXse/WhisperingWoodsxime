@@ -44,7 +44,7 @@ Unity import: long loops (AMB_*, Waltz, DreamWaltz, Stream, Crackle, Wind) → L
 Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `ProceduralAudio.Slot("<Name>", <old clip>, <old pitch>, out pitch)`; slot names are listed in the README. Behaviour without files is identical to before.
 
 ## Audio constraints worth knowing (from the code)
-- Nightmare: a low-pass on the player's head cuts everything above 900 Hz (`WorldState.nightmareLowPass`). Hiding turns the AudioListener down to 3 %.
+- Nightmare: a low-pass on the player's head cuts everything above 2500 Hz (was 900) (`WorldState.nightmareLowPass`). Hiding turns the AudioListener down to 3 %.
 - `Heartbeat_Fear`: exactly 1 s, one lub-dub (`Heartbeat` is 1.5 s: tower only); the code sets BPM by pitch (52→125; resting lowered from 68 to 52 for a calmer start).
 - Music (`Waltz`, `DreamWaltz`): 100 BPM, 3/4 (trees sway to `DreamBpm`).
 - The game is played with headphones.
@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: `nightmareLowPass` 900 → 2500 Hz (scene + script default). Keeps the muffled nightmare and the opening into the dream, without flattening the sound design.
 - 2026-12-01: `Shrine.cs`: with a `Rune_Place` file, the 3 runes rise a whole tone each (pitch 1, 1.12, 1.26) instead of 0.9/1.1/1.3.
 - 2026-12-01: `Glowfly_Catch_1` … `_5` (designed notes, one per glowfly, played in order at pitch 1) take priority over the single `Glowfly_Catch` + scale. New `ProceduralAudio.Variant(slot, i)`.
 - 2026-12-01: `Wand.cs`: with a `Glowfly_Catch` file, the 5 catches climb a major scale from the file's own pitch (1, 9/8, 5/4, 4/3, 3/2) instead of pitch 1.48–1.8.
