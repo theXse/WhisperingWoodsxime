@@ -317,7 +317,7 @@ namespace NightmareToDream
             if (dream) { var c_p_Step_Dream = ProceduralAudio.Slot("Step_Dream", ProceduralAudio.Footstep, UnityEngine.Random.Range(1.4f, 1.6f), out var p_Step_Dream); Fx.Play2D(c_p_Step_Dream, 0.1f, p_Step_Dream); }
             else
             {
-                { var c_p_Step_Nightmare = ProceduralAudio.Slot("Step_Nightmare", ProceduralAudio.Footstep, UnityEngine.Random.Range(0.6f, 0.7f), out var p_Step_Nightmare); Fx.Play2D(c_p_Step_Nightmare, 0.38f, p_Step_Nightmare); }
+                { var c_p_Step_Nightmare = ProceduralAudio.Slot("Step_Nightmare", ProceduralAudio.Footstep, UnityEngine.Random.Range(0.6f, 0.7f), out var p_Step_Nightmare); Fx.Play2D(c_p_Step_Nightmare, 0.24f, p_Step_Nightmare); }
                 PlayerRig.Haptic(0, 0.18f, 0.05f);
             }
         }

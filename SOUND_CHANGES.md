@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: nightmare footsteps quieter (`Step_Nightmare` volume 0.38 → 0.24).
 - 2026-12-01: `WorldState.cs`: the nightmare low-pass opens slowly after the change to dream (`filterOpenSeconds` = 9 s, smoothstep), independent of the 3 s visual blend. New `Transition_ToDream` built from Ximena's bell.
 - 2026-12-01: `Unicorn.cs`: as the shadow (nightmare) the unicorn's steps use the dark `Stalker_Hoof_1..6`; in the dream it keeps `Unicorn_Hoof`.
 - 2026-12-01: design decision: no `Whistle_Nightmare` / `Whistle_Dream` files (the player's real whistle is the sound; a recorded one would never match). The optional hook in `BodyBehaviours.cs` stays but plays nothing. New: `Unicorn_Shadow_*` (real horse snorts/breath, slowed, reverb+delay).
