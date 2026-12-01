@@ -1,0 +1,57 @@
+# Sound design – changes for integration
+
+Branch `diseno-sonoro` of the fork `theXse/WhisperingWoodsxime`. Sound design by Ximena Sánchez.
+This file is a handoff: it lists every code change and how the sound files are delivered, so it can be merged into the main project (by hand or by an AI assistant).
+
+## How it works (one idea)
+
+Every sound the game used to generate in code (`ProceduralAudio.cs`) can now be replaced by a WAV file in
+`Assets/NightmareToDream/Resources/Audio/`, loaded with `Resources.Load<AudioClip>("Audio/<name>")`.
+**If a file is missing, the old generated sound plays**, so nothing breaks and files can be added one by one.
+The full list of file names, where each plays, and loop/one-shot/2D/3D is in `Assets/NightmareToDream/Resources/Audio/README.md`.
+
+## Sound files are NOT in git
+
+GitHub refuses LFS uploads on this public fork, so the WAVs travel separately (zip / Drive).
+To install: copy all WAVs into `Assets/NightmareToDream/Resources/Audio/` (same folder as the README). Nothing else to configure.
+Unity import: long loops (AMB_*, Waltz, DreamWaltz, Stream, Crackle, Wind) → Load Type *Streaming*; short sounds → *Decompress On Load*.
+
+## Code changes
+
+### New
+- `Scripts/AudioHooks.cs`: small helper used by the call sites below.
+
+### `ProceduralAudio.cs`
+- `File(name)`: loads and caches `Resources/Audio/<name>`.
+- `HasFile(name)`.
+- `Slot(slot, fallback, fallbackPitch, out pitch, keepPitch=false)`: uses the file if it exists (at pitch 1, unless `keepPitch`), otherwise the generated fallback with its old pitch.
+- `Slot(slot, fallback)`: same, for loops / no pitch.
+- `Make(...)`: every generated sound first checks for a file with the same name (Heartbeat, Breathing, Wind, Crackle, etc.).
+- **Variants:** `Variants(slot)` loads `<slot>_1` … `<slot>_8`. If any exist, `Slot(...)` picks one at random, never the same twice in a row, with a small pitch drift (0.96–1.04). Used by `Step_Nightmare_1..8`, `Step_Dream_1..8`.
+- `HasAny(slot)` and `Pick(slot, fallback)`: same variant logic without pitch handling (used by the stalker).
+
+### `Stalker.cs`
+- Hoofbeats use `ProceduralAudio.Pick("Stalker_Hoof", ...)` → plays `Stalker_Hoof_1..6` alternating; `HoofFile` uses `HasAny`.
+
+### `WorldState.cs`
+- New nightmare ambience bed: if `AMB_Nightmare` exists it loops, volume `nightmareAmbience * fearSelf` (fades out in the dream). There was no nightmare bed before.
+- Dream bed uses slot `AMB_Dream` (was the 7 s `Birdsong`).
+- **Two heartbeats:** optional `Heartbeat_Fear` loop. As `Fear` rises it crossfades from `Heartbeat` (calm) to `Heartbeat_Fear` (equal-power, smoothstep). Both share pitch (`Bpm/60`) and are kept on the same beat (`timeSamples` sync). Without the file, behaviour is unchanged.
+- Footsteps use slots `Step_Nightmare` / `Step_Dream` (so the variants above apply).
+
+### Call sites switched to named slots (one file per use)
+`AmbientCalls.cs`, `Badges.cs`, `BodyBehaviours.cs`, `Firefly.cs`, `FrozenLake.cs`, `HidingSpot.cs`, `Levitatable.cs`, `Pip.cs`, `Shrine.cs`, `SpiritGuide.cs`, `TouchReactive.cs`, `TowerFlow.cs`, `Unicorn.cs`, `Wand.cs`, `WoodsFlow.cs`.
+Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `ProceduralAudio.Slot("<Name>", <old clip>, <old pitch>, out pitch)`; slot names are listed in the README. Behaviour without files is identical to before.
+
+## Audio constraints worth knowing (from the code)
+- Nightmare: a low-pass on the player's head cuts everything above 900 Hz (`WorldState.nightmareLowPass`). Hiding turns the AudioListener down to 3 %.
+- `Heartbeat` / `Heartbeat_Fear`: exactly 1 s, one lub-dub; the code sets BPM by pitch (68→125).
+- Music (`Waltz`, `DreamWaltz`): 100 BPM, 3/4 (trees sway to `DreamBpm`).
+- The game is played with headphones.
+
+## Status
+Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
+
+## Changelog
+- 2026-12-01: variants for steps (8+8) and stalker hooves (6); double heartbeat (calm/fear); new AMB_Nightmare (designed in Ableton by Ximena); git no longer tracks WAVs (they go in the zip).
+- 2026-11-30: file override system, 60 named slots, nightmare ambience bed, README.
