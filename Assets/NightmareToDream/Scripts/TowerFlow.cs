@@ -60,7 +60,7 @@ namespace NightmareToDream
         void Start()
         {
             Pacing.Scale = storyPace;
-            fire = Fx.Loop(gameObject, ProceduralAudio.Crackle, 0.18f);
+            fire = Fx.Loop(gameObject, ProceduralAudio.Crackle, 0.09f);
             wind = Fx.Loop(gameObject, ProceduralAudio.Wind, 0.14f);
             if (Morning) fire.volume = 0f; // the fire died away in the night
             if (wand != null) wand.selectEntered.AddListener(OnWandTaken);
@@ -494,7 +494,7 @@ namespace NightmareToDream
             practiceText = null;
             foreach (var o in practiceTemp) if (o != null) Destroy(o);
             practiceTemp.Clear();
-            if (fire != null) fire.volume = 0.18f;   // in case the "keep still" hush was under way
+            if (fire != null) fire.volume = 0.09f;   // in case the "keep still" hush was under way
             if (wind != null) wind.volume = 0.07f;
             if (Pip.Instance != null && windowSill != null) Pip.Instance.FlyTo(windowSill, 2f);
             // The wand goes into the right hand and stays there, even if a hand is grabbing it right now.
@@ -529,7 +529,7 @@ namespace NightmareToDream
                 float k = t / (fade + 0.3f);
                 if (stars != null) stars.SetVisible(1f - k);
                 heart.volume = Mathf.Lerp(0f, 0.5f, k);
-                fire.volume = Mathf.Lerp(0.18f, 0f, k);
+                fire.volume = Mathf.Lerp(0.09f, 0f, k);
                 wind.volume = Mathf.Lerp(0.14f, 0f, k);
                 yield return null;
             }
