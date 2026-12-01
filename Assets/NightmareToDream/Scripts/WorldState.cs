@@ -89,6 +89,8 @@ namespace NightmareToDream
         public float dreamBirdsong = 0.22f;
         [Tooltip("Volume of the nightmare woods bed (Resources/Audio/AMB_Nightmare), if that file exists.")]
         public float nightmareAmbience = 0.9f;
+        [Tooltip("Volume of the random breathing layer in the nightmare (Resources/Audio/Breath_Layer), if that file exists.")]
+        public float nightmareBreathLayer = 0.5f;
         [Tooltip("How far the camera draws, in metres (fog hides what lies beyond).")]
         public float viewDistance = 160f;
         public Light moon;
@@ -111,7 +113,8 @@ namespace NightmareToDream
         float strideLeft;
         bool hasStepHead;
 
-        AudioSource breathing, heart, heartFear, birds, nightBed;
+        AudioSource breathing, heart, heartFear, birds, nightBed, breathLayer;
+        float breathNext = 8f, breathEnd, breathStart, breathPan0, breathPan1;
         AudioLowPassFilter lowPass;
         Renderer vignette;
         Material vignetteMat;
@@ -152,6 +155,9 @@ namespace NightmareToDream
             // The nightmare woods had no bed of their own: only if a file exists.
             var nightFile = ProceduralAudio.File("AMB_Nightmare");
             if (nightFile != null) nightBed = Fx.Loop(gameObject, nightFile, 0f);
+            // Random breathing layer: fades in now and then, at a random point of the file, drifting left/right.
+            var breathFile = ProceduralAudio.File("Breath_Layer");
+            if (breathFile != null) breathLayer = Fx.Loop(gameObject, breathFile, 0f);
             if (rig != null && rig.Head.GetComponent<Camera>() != null) rig.Head.GetComponent<Camera>().farClipPlane = viewDistance;
 
             ApplyMappings(current);
@@ -258,6 +264,25 @@ namespace NightmareToDream
             }
             if (birds != null) birds.volume = dreamBirdsong * Mathf.Sqrt(blend);   // birds arrive right after the flash
             if (nightBed != null) nightBed.volume = nightmareAmbience * fearSelf;
+            if (breathLayer != null)
+            {
+                float now = Time.time;
+                if (now >= breathNext)
+                {
+                    breathStart = now; breathEnd = now + UnityEngine.Random.Range(7f, 14f);
+                    breathNext = breathEnd + UnityEngine.Random.Range(10f, 25f);
+                    breathLayer.time = UnityEngine.Random.Range(0f, breathLayer.clip.length - 1f);
+                    breathPan0 = UnityEngine.Random.Range(-0.8f, 0.8f); breathPan1 = -breathPan0;
+                }
+                float k = 0f;
+                if (now < breathEnd)
+                {
+                    float u = Mathf.InverseLerp(breathStart, breathEnd, now);
+                    k = Mathf.SmoothStep(0f, 1f, Mathf.Min(u * 4f, (1f - u) * 4f, 1f));
+                    breathLayer.panStereo = Mathf.Lerp(breathPan0, breathPan1, u);
+                }
+                breathLayer.volume = nightmareBreathLayer * fearSelf * k;
+            }
             var cam = PlayerRig.Instance != null ? PlayerRig.Instance.Head.GetComponent<Camera>() : null;
             if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = RenderSettings.fogColor; }
             if (vignetteMat != null)
