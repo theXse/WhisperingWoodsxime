@@ -24,7 +24,7 @@ namespace NightmareToDream
 
         static void Hook()
         {
-            var grab = ProceduralAudio.File("Grab");
+            var grab = ProceduralAudio.Pick("Grab", null);   // Grab or Grab_1..8
             var release = ProceduralAudio.File("Release");
             if (grab != null || release != null)
                 foreach (var i in Object.FindObjectsByType<NearFarInteractor>(FindObjectsInactive.Include))
