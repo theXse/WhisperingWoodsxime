@@ -59,7 +59,41 @@ namespace NightmareToDream
                 if (Instance == null) return;
                 Instance.lastSaid = Time.time;
                 { var c_p_Pip_Speak = ProceduralAudio.Slot("Pip_Speak", ProceduralAudio.Chirp, Random.Range(1.3f, 1.6f), out var p_Pip_Speak); Fx.PlayAt(c_p_Pip_Speak, Instance.transform.position, 0.6f, 0.2f, p_Pip_Speak); }
+                Instance.Mumble(seconds);
             });
+        }
+
+        AudioSource mumble;
+
+        /// <summary>Optional: a soft, far murmur (Resources/Audio/Pip_Mumble, a loop) under the whole line while it is shown.</summary>
+        void Mumble(float seconds)
+        {
+            var clip = ProceduralAudio.File("Pip_Mumble");
+            if (clip == null) return;
+            StopCoroutine(nameof(MumbleRoutine));
+            StartCoroutine(MumbleRoutine(clip, seconds));
+        }
+
+        IEnumerator MumbleRoutine(AudioClip clip, float seconds)
+        {
+            if (mumble == null)
+            {
+                mumble = gameObject.AddComponent<AudioSource>();
+                mumble.loop = true; mumble.playOnAwake = false; mumble.spatialBlend = 0.3f;
+            }
+            mumble.clip = clip;
+            mumble.time = Random.Range(0f, clip.length * 0.8f);   // a different bit each time
+            mumble.volume = 0f;
+            mumble.Play();
+            ProceduralAudio.KeepPlaying(mumble);
+            const float level = 0.16f;                            // far and soft, under the hoot
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                mumble.volume = level * Mathf.Clamp01((t - 0.6f) / 0.8f) * Mathf.Clamp01((seconds - t) / 0.8f);
+                yield return null;
+            }
+            ProceduralAudio.LetStop(mumble);
+            mumble.Stop();
         }
 
         /// <summary>A hint, in Pip's voice but in the hint style (blue HINT label with its number).</summary>
