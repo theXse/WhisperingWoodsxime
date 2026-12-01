@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: merged upstream/main (teammate update of 1 Dec, incl. audio recovery `KeepPlaying`/`AudioCheck`). Only conflict: `WoodsFlow.cs` TrueWizard line (kept the `TrueWizard` slot + the new `Badges.Award(..., true)`). File-based clips work with the recovery (they keep their data; loops via `Fx.Loop` are re-started).
 - 2026-12-01: restingBpm 68 → 52 (scene WhisperingWoods + script default).
 - 2026-12-01: variants for steps (8+8) and stalker hooves (6); double heartbeat (calm/fear); new AMB_Nightmare (designed in Ableton by Ximena); git no longer tracks WAVs (they go in the zip).
 - 2026-11-30: file override system, 60 named slots, nightmare ambience bed, README.
