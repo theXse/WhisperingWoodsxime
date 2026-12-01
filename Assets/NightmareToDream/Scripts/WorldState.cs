@@ -114,7 +114,7 @@ namespace NightmareToDream
         bool hasStepHead;
 
         AudioSource breathing, heart, heartFear, birds, nightBed, breathLayer;
-        float breathNext = 8f, breathEnd, breathStart, breathPan0, breathPan1;
+        float breathNext = 8f, breathEnd, breathStart;
         AudioLowPassFilter lowPass;
         Renderer vignette;
         Material vignetteMat;
@@ -155,7 +155,7 @@ namespace NightmareToDream
             // The nightmare woods had no bed of their own: only if a file exists.
             var nightFile = ProceduralAudio.File("AMB_Nightmare");
             if (nightFile != null) nightBed = Fx.Loop(gameObject, nightFile, 0f);
-            // Random breathing layer: fades in now and then, at a random point of the file, drifting left/right.
+            // Random breathing layer: fades in now and then, at a random point of the file (its left/right movement is Xime's ping-pong delay, baked in).
             var breathFile = ProceduralAudio.File("Breath_Layer");
             if (breathFile != null) breathLayer = Fx.Loop(gameObject, breathFile, 0f);
             if (rig != null && rig.Head.GetComponent<Camera>() != null) rig.Head.GetComponent<Camera>().farClipPlane = viewDistance;
@@ -272,14 +272,12 @@ namespace NightmareToDream
                     breathStart = now; breathEnd = now + UnityEngine.Random.Range(7f, 14f);
                     breathNext = breathEnd + UnityEngine.Random.Range(10f, 25f);
                     breathLayer.time = UnityEngine.Random.Range(0f, breathLayer.clip.length - 1f);
-                    breathPan0 = UnityEngine.Random.Range(-0.8f, 0.8f); breathPan1 = -breathPan0;
                 }
                 float k = 0f;
                 if (now < breathEnd)
                 {
                     float u = Mathf.InverseLerp(breathStart, breathEnd, now);
                     k = Mathf.SmoothStep(0f, 1f, Mathf.Min(u * 4f, (1f - u) * 4f, 1f));
-                    breathLayer.panStereo = Mathf.Lerp(breathPan0, breathPan1, u);
                 }
                 breathLayer.volume = nightmareBreathLayer * fearSelf * k;
             }
