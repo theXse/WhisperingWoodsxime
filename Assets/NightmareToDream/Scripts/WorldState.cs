@@ -51,7 +51,7 @@ namespace NightmareToDream
         [Tooltip("Snap turn angle and the pause before the next turn.")]
         public float nightmareTurnAmount = 30f, nightmareTurnDelay = 0.7f;
         [Tooltip("Metres per footstep (heavy, short strides).")]
-        public float nightmareStride = 0.7f;
+        public float nightmareStride = 1f;
         public float nightmareLowPass = 2500f;
         [Range(0, 1)] public float nightmareVignette = 1f;
         [Tooltip("Tunnel vision: you see clearly only within this angle of the centre of your view (degrees).")]
