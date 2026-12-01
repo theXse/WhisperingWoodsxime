@@ -9,7 +9,7 @@ namespace NightmareToDream
     /// </summary>
     public class AmbientCalls : MonoBehaviour
     {
-        public float minGap = 4f, maxGap = 9f;
+        public float minGap = 10f, maxGap = 20f;
         float timer = 3f;
 
         void Update()

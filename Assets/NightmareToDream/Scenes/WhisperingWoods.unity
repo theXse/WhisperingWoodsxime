@@ -111668,8 +111668,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4bc2789987c74704ba29e793ca5c588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareToDream.AmbientCalls
-  minGap: 4
-  maxGap: 9
+  minGap: 10
+  maxGap: 20
 --- !u!114 &351861411
 MonoBehaviour:
   m_ObjectHideFlags: 0
