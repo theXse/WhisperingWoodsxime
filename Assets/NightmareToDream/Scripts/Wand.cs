@@ -93,13 +93,21 @@ namespace NightmareToDream
             Refresh();
         }
 
+        static readonly float[] CatchScale = { 1f, 1.1225f, 1.2599f, 1.3348f, 1.4983f, 1.6818f, 1.8877f, 2f };
+
         /// <summary>A glowfly touched the tip.</summary>
         public void AddGlowfly()
         {
             Glowflies++;
             Energy = 1f;
             sleepyClock = 0f;
-            { var c_p_Glowfly_Catch = ProceduralAudio.Slot("Glowfly_Catch", ProceduralAudio.Chime, 1.4f + Glowflies * 0.08f, out var p_Glowfly_Catch, keepPitch: true); Fx.Play2D(c_p_Glowfly_Catch, 0.35f, p_Glowfly_Catch); }
+            {
+                // With a Glowfly_Catch file: each glowfly climbs a major scale from the file's own pitch (do re mi fa sol, then up).
+                // Without it: the old generated chime, rising 0.08 per glowfly.
+                var c_p_Glowfly_Catch = ProceduralAudio.Slot("Glowfly_Catch", ProceduralAudio.Chime, 1.4f + Glowflies * 0.08f, out var p_Glowfly_Catch, keepPitch: true);
+                if (ProceduralAudio.HasFile("Glowfly_Catch")) p_Glowfly_Catch = CatchScale[Mathf.Clamp(Glowflies - 1, 0, CatchScale.Length - 1)];
+                Fx.Play2D(c_p_Glowfly_Catch, 0.35f, p_Glowfly_Catch);
+            }
             Fx.Burst(tip.position, new Color(1f, 0.95f, 0.5f), 18, 0.6f, 0.025f);
             if (!IsLit && Glowflies >= glowfliesNeeded)
             {
