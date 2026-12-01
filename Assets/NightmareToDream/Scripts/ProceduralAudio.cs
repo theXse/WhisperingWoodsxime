@@ -39,8 +39,31 @@ namespace NightmareToDream
         /// (unless keepPitch: the code's pitch carries meaning, e.g. a rising scale). Otherwise the
         /// generated fallback plays at fallbackPitch, exactly as before.
         /// </summary>
+        static readonly Dictionary<string, AudioClip[]> variants = new Dictionary<string, AudioClip[]>();
+        static readonly Dictionary<string, int> lastVariant = new Dictionary<string, int>();
+
+        /// <summary>Resources/Audio/&lt;slot&gt;_1 .. _8, if any (e.g. Step_Nightmare_1..8).</summary>
+        static AudioClip[] Variants(string slot)
+        {
+            if (variants.TryGetValue(slot, out var v)) return v;
+            var list = new List<AudioClip>();
+            for (int i = 1; i <= 8; i++) { var c = File(slot + "_" + i); if (c != null) list.Add(c); }
+            v = list.ToArray(); variants[slot] = v; return v;
+        }
+
         public static AudioClip Slot(string slot, AudioClip fallback, float fallbackPitch, out float pitch, bool keepPitch = false)
         {
+            var vs = Variants(slot);
+            if (vs.Length > 0)
+            {
+                // never the same take twice in a row, small pitch drift so steps don't sound machine-gunned
+                lastVariant.TryGetValue(slot, out int last);
+                int k = UnityEngine.Random.Range(0, vs.Length);
+                if (vs.Length > 1 && k == last) k = (k + 1) % vs.Length;
+                lastVariant[slot] = k;
+                pitch = keepPitch ? fallbackPitch : UnityEngine.Random.Range(0.96f, 1.04f);
+                return vs[k];
+            }
             var file = File(slot);
             if (file != null) { pitch = keepPitch ? fallbackPitch : 1f; return file; }
             pitch = fallbackPitch;
