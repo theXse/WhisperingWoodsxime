@@ -21,8 +21,8 @@ namespace NightmareToDream
 
         AudioSource hooves;
         // The hunting hoofbeats have their own sound file slot: Resources/Audio/Stalker_Hoof.
-        static bool HoofFile => ProceduralAudio.HasFile("Stalker_Hoof");
-        static AudioClip HoofClip => ProceduralAudio.Slot("Stalker_Hoof", ProceduralAudio.Hoof);
+        static bool HoofFile => ProceduralAudio.HasAny("Stalker_Hoof");
+        static AudioClip HoofClip => ProceduralAudio.Pick("Stalker_Hoof", ProceduralAudio.Hoof);   // Stalker_Hoof or Stalker_Hoof_1..8
         float stepTimer, orbit;
         bool wasHidden, rushing;
 

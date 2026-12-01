@@ -70,6 +70,21 @@ namespace NightmareToDream
             return fallback;
         }
 
+        /// <summary>True if &lt;slot&gt; or any &lt;slot&gt;_1..8 file exists.</summary>
+        public static bool HasAny(string slot) => File(slot) != null || Variants(slot).Length > 0;
+
+        /// <summary>One clip for a slot that may have variants (no pitch handling): a random take, never the same twice in a row.</summary>
+        public static AudioClip Pick(string slot, AudioClip fallback)
+        {
+            var vs = Variants(slot);
+            if (vs.Length == 0) return File(slot) ?? fallback;
+            lastVariant.TryGetValue(slot, out int last);
+            int k = UnityEngine.Random.Range(0, vs.Length);
+            if (vs.Length > 1 && k == last) k = (k + 1) % vs.Length;
+            lastVariant[slot] = k;
+            return vs[k];
+        }
+
         /// <summary>Slot for loops and other uses with no pitch.</summary>
         public static AudioClip Slot(string slot, AudioClip fallback) => File(slot) ?? fallback;
 
