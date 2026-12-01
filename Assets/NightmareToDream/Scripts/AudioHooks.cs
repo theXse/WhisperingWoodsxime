@@ -13,7 +13,7 @@ namespace NightmareToDream
     /// </summary>
     public static class AudioHooks
     {
-        static readonly HashSet<int> hooked = new HashSet<int>();
+        static readonly HashSet<Object> hooked = new HashSet<Object>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Init()
@@ -29,8 +29,8 @@ namespace NightmareToDream
             if (grab != null || release != null)
                 foreach (var i in Object.FindObjectsByType<NearFarInteractor>(FindObjectsInactive.Include))
                 {
-                    if (i == null || !hooked.Add(i.GetInstanceID())) continue;
-                    if (grab != null) i.selectEntered.AddListener(_ => Fx.Play2D(grab, 0.5f));
+                    if (i == null || !hooked.Add(i)) continue;
+                    if (grab != null) i.selectEntered.AddListener(_ => Fx.Play2D(ProceduralAudio.Pick("Grab", grab), 0.5f));
                     if (release != null) i.selectExited.AddListener(_ => Fx.Play2D(release, 0.4f));
                 }
 
@@ -38,7 +38,7 @@ namespace NightmareToDream
             if (teleport != null)
                 foreach (var t in Object.FindObjectsByType<TeleportationProvider>(FindObjectsInactive.Include))
                 {
-                    if (t == null || !hooked.Add(t.GetInstanceID())) continue;
+                    if (t == null || !hooked.Add(t)) continue;
                     t.locomotionEnded += _ => Fx.Play2D(teleport, 0.5f);
                 }
         }

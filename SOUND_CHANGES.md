@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: FIX compile error in Unity 6000.6: `AudioHooks.cs` used `GetInstanceID()` (obsolete as error) → now a `HashSet<Object>`; Grab picks a variant on every grab.
 - 2026-12-01: batch: Crackle, Wind, Pip_Speak_1..3, Grab_1..2 (`AudioHooks` now uses `Pick`), Teleport, Spell_Success, IceCrack, Lake_Thaw, Calm (guided-breath swell, 8 s cycle), Levitate_Up, Levitate_Tree, AMB_Dream (Ximena's layer far away in long waves + forest air).
 - 2026-12-01: dream birds (`AMB_Dream`) come in right after the flash (`dreamBirdsong * sqrt(blend)` instead of `blend²`). `Transition_ToDream` = "apparition" (Freesound, Sclolex, CC0).
 - 2026-12-01: nightmare footsteps less frequent: `nightmareStride` 0.7 → 1.0 m (scene + script).
