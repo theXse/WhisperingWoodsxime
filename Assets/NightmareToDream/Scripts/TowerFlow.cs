@@ -402,7 +402,7 @@ namespace NightmareToDream
             spot.position = rig.Head.position + fwd * 0.8f + Vector3.Cross(Vector3.up, fwd) * -0.3f + Vector3.down * 0.1f;
             pip.FlyTo(spot, 1.5f);
             yield return new WaitForSeconds(1.6f);
-            { var c_p_Pip_Arrive = ProceduralAudio.Slot("Pip_Arrive", ProceduralAudio.Hoot, 1.2f, out var p_Pip_Arrive); Fx.PlayAt(c_p_Pip_Arrive, pip.transform.position, 0.6f, 1f, p_Pip_Arrive); }
+            { var c_p_Pip_Arrive = ProceduralAudio.Slot("Pip_Arrive", ProceduralAudio.Hoot, 1.2f, out var p_Pip_Arrive); Fx.PlayAt(c_p_Pip_Arrive, pip.transform.position, 0.8f, 1f, p_Pip_Arrive); }
             yield return new WaitForSeconds(2.5f);
             if (windowSill != null) pip.FlyTo(windowSill, 2f);
             Destroy(spot.gameObject, 3f);
