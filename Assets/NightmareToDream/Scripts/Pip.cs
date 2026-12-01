@@ -64,14 +64,15 @@ namespace NightmareToDream
         }
 
         AudioSource mumble;
+        Coroutine mumbleRun;
 
         /// <summary>Optional: a soft, far murmur (Resources/Audio/Pip_Mumble, a loop) under the whole line while it is shown.</summary>
         void Mumble(float seconds)
         {
             var clip = ProceduralAudio.File("Pip_Mumble");
             if (clip == null) return;
-            StopCoroutine(nameof(MumbleRoutine));
-            StartCoroutine(MumbleRoutine(clip, seconds));
+            if (mumbleRun != null) StopCoroutine(mumbleRun);
+            mumbleRun = StartCoroutine(MumbleRoutine(clip, seconds));
         }
 
         IEnumerator MumbleRoutine(AudioClip clip, float seconds)
