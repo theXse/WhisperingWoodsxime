@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: `Glowfly_Catch_1` … `_5` (designed notes, one per glowfly, played in order at pitch 1) take priority over the single `Glowfly_Catch` + scale. New `ProceduralAudio.Variant(slot, i)`.
 - 2026-12-01: `Wand.cs`: with a `Glowfly_Catch` file, the 5 catches climb a major scale from the file's own pitch (1, 9/8, 5/4, 4/3, 3/2) instead of pitch 1.48–1.8.
 - 2026-12-01: `Heartbeat` (now only heard when falling asleep in the tower) is 1.5 s long = 40 BPM, slower, no pitch change. In the woods it is muted while `Heartbeat_Fear` exists.
 - 2026-12-01: no heartbeat while calm in the nightmare; only `Heartbeat_Fear`, fading in with fear.

@@ -122,6 +122,13 @@ namespace NightmareToDream
             return fallback;
         }
 
+        /// <summary>The i-th variant file (&lt;slot&gt;_1 is i = 0), or null if there are not that many.</summary>
+        public static AudioClip Variant(string slot, int i)
+        {
+            var vs = Variants(slot);
+            return i >= 0 && i < vs.Length ? vs[i] : null;
+        }
+
         /// <summary>True if &lt;slot&gt; or any &lt;slot&gt;_1..8 file exists.</summary>
         public static bool HasAny(string slot) => File(slot) != null || Variants(slot).Length > 0;
 

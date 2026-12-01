@@ -102,10 +102,16 @@ namespace NightmareToDream
             Energy = 1f;
             sleepyClock = 0f;
             {
-                // With a Glowfly_Catch file: each glowfly climbs a major scale from the file's own pitch (do re mi fa sol, then up).
+                // Or one Glowfly_Catch file: each glowfly climbs a major scale from the file's own pitch (do re mi fa sol, then up).
                 // Without it: the old generated chime, rising 0.08 per glowfly.
-                var c_p_Glowfly_Catch = ProceduralAudio.Slot("Glowfly_Catch", ProceduralAudio.Chime, 1.4f + Glowflies * 0.08f, out var p_Glowfly_Catch, keepPitch: true);
-                if (ProceduralAudio.HasFile("Glowfly_Catch")) p_Glowfly_Catch = CatchScale[Mathf.Clamp(Glowflies - 1, 0, CatchScale.Length - 1)];
+                // Designed notes win: Glowfly_Catch_1 .. _5 are played in order (one per glowfly), at their own pitch.
+                var c_p_Glowfly_Catch = ProceduralAudio.Variant("Glowfly_Catch", Glowflies - 1);
+                float p_Glowfly_Catch = 1f;
+                if (c_p_Glowfly_Catch == null)
+                {
+                    c_p_Glowfly_Catch = ProceduralAudio.Slot("Glowfly_Catch", ProceduralAudio.Chime, 1.4f + Glowflies * 0.08f, out p_Glowfly_Catch, keepPitch: true);
+                    if (ProceduralAudio.HasFile("Glowfly_Catch")) p_Glowfly_Catch = CatchScale[Mathf.Clamp(Glowflies - 1, 0, CatchScale.Length - 1)];
+                }
                 Fx.Play2D(c_p_Glowfly_Catch, 0.35f, p_Glowfly_Catch);
             }
             Fx.Burst(tip.position, new Color(1f, 0.95f, 0.5f), 18, 0.6f, 0.025f);
