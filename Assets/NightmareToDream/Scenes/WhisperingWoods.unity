@@ -91333,7 +91333,7 @@ MonoBehaviour:
   dreamBirdsong: 0.22
   viewDistance: 160
   moon: {fileID: 269111379}
-  restingBpm: 68
+  restingBpm: 52
   scaredBpm: 125
 --- !u!114 &322289342
 MonoBehaviour:

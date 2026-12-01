@@ -45,7 +45,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 
 ## Audio constraints worth knowing (from the code)
 - Nightmare: a low-pass on the player's head cuts everything above 900 Hz (`WorldState.nightmareLowPass`). Hiding turns the AudioListener down to 3 %.
-- `Heartbeat` / `Heartbeat_Fear`: exactly 1 s, one lub-dub; the code sets BPM by pitch (68→125).
+- `Heartbeat` / `Heartbeat_Fear`: exactly 1 s, one lub-dub; the code sets BPM by pitch (52→125; resting lowered from 68 to 52 for a calmer start).
 - Music (`Waltz`, `DreamWaltz`): 100 BPM, 3/4 (trees sway to `DreamBpm`).
 - The game is played with headphones.
 
@@ -53,5 +53,6 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: restingBpm 68 → 52 (scene WhisperingWoods + script default).
 - 2026-12-01: variants for steps (8+8) and stalker hooves (6); double heartbeat (calm/fear); new AMB_Nightmare (designed in Ableton by Ximena); git no longer tracks WAVs (they go in the zip).
 - 2026-11-30: file override system, 60 named slots, nightmare ambience bed, README.

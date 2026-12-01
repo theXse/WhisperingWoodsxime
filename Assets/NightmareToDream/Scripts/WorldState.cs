@@ -91,7 +91,7 @@ namespace NightmareToDream
         public Light moon;
 
         [Header("Inner body (VS1)")]
-        public float restingBpm = 68f;
+        public float restingBpm = 52f;
         public float scaredBpm = 125f;
 
         /// <summary>0 = calm, 1 = terrified. Raised by the hoofbeats; only felt in VS1.</summary>
