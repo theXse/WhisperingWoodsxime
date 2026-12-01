@@ -65,7 +65,12 @@ namespace NightmareToDream
 
         void Hoof(float volume)
         {
-            { var c_p_Unicorn_Hoof = ProceduralAudio.Slot("Unicorn_Hoof", ProceduralAudio.Hoof, Random.Range(0.85f, 0.95f), out var p_Unicorn_Hoof); Fx.PlayAt(c_p_Unicorn_Hoof, transform.position, volume, 1f, p_Unicorn_Hoof); }
+            {
+                // As the shadow in the nightmare it walks with the heavy, dark hooves (Stalker_Hoof_1..); in the dream, its own soft ones.
+                if (WorldState.Current != World.Dream && ProceduralAudio.HasAny("Stalker_Hoof"))
+                { Fx.PlayAt(ProceduralAudio.Pick("Stalker_Hoof", ProceduralAudio.Hoof), transform.position, volume, 1f, Random.Range(0.95f, 1.05f)); return; }
+                var c_p_Unicorn_Hoof = ProceduralAudio.Slot("Unicorn_Hoof", ProceduralAudio.Hoof, Random.Range(0.85f, 0.95f), out var p_Unicorn_Hoof); Fx.PlayAt(c_p_Unicorn_Hoof, transform.position, volume, 1f, p_Unicorn_Hoof);
+            }
         }
 
         void Start()

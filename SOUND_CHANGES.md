@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: `Unicorn.cs`: as the shadow (nightmare) the unicorn's steps use the dark `Stalker_Hoof_1..6`; in the dream it keeps `Unicorn_Hoof`.
 - 2026-12-01: design decision: no `Whistle_Nightmare` / `Whistle_Dream` files (the player's real whistle is the sound; a recorded one would never match). The optional hook in `BodyBehaviours.cs` stays but plays nothing. New: `Unicorn_Shadow_*` (real horse snorts/breath, slowed, reverb+delay).
 - 2026-12-01: `AmbientCalls.cs`: nightmare bush rustle with files plays slower at a random speed (pitch 0.65–0.9) and quieter (0.3 instead of 0.5).
 - 2026-12-01: `AmbientCalls` gaps 4–9 s → 10–20 s (dream doubles: 20–40 s); bush rustles darker (4 variants `Bush_Rustle_1..4`).
