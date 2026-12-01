@@ -53,6 +53,7 @@ Each `PlayOneShot`/`Fx.Play` that used a shared generated clip now calls `Proced
 Compiles? **Not yet verified in Unity** – please open the project and check the Console after merging.
 
 ## Changelog
+- 2026-12-01: Pip closer: one dry hoot `Pip_Speak` (no variants), spatial blend 0.6 → 0.2 for Speak/Hint.
 - 2026-12-01: Pip louder (Speak 0.35→0.6, Hint 0.3→0.5, Arrive 0.6→0.8); Pip voice = real owl hoots (2 variants), cleaned, bigger reverb.
 - 2026-12-01: tower ambience (`Crackle`) quieter: 0.18 → 0.09.
 - 2026-12-01: tower: `Crackle` = Ximena's room ambience (57.6 s loop); `Wind` gusts that come and go, louder (0.07 → 0.14 in `TowerFlow.cs`).

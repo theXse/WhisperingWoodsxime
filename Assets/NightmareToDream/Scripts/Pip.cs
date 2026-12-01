@@ -58,7 +58,7 @@ namespace NightmareToDream
             {
                 if (Instance == null) return;
                 Instance.lastSaid = Time.time;
-                { var c_p_Pip_Speak = ProceduralAudio.Slot("Pip_Speak", ProceduralAudio.Chirp, Random.Range(1.3f, 1.6f), out var p_Pip_Speak); Fx.PlayAt(c_p_Pip_Speak, Instance.transform.position, 0.6f, 0.6f, p_Pip_Speak); }
+                { var c_p_Pip_Speak = ProceduralAudio.Slot("Pip_Speak", ProceduralAudio.Chirp, Random.Range(1.3f, 1.6f), out var p_Pip_Speak); Fx.PlayAt(c_p_Pip_Speak, Instance.transform.position, 0.6f, 0.2f, p_Pip_Speak); }
             });
         }
 
@@ -69,7 +69,7 @@ namespace NightmareToDream
             {
                 if (Instance == null) return;
                 Instance.lastSaid = Time.time;
-                { var c_p_Pip_Hint = ProceduralAudio.Slot("Pip_Hint", ProceduralAudio.Chirp, 1.8f, out var p_Pip_Hint); Fx.PlayAt(c_p_Pip_Hint, Instance.transform.position, 0.5f, 0.6f, p_Pip_Hint); }
+                { var c_p_Pip_Hint = ProceduralAudio.Slot("Pip_Hint", ProceduralAudio.Chirp, 1.8f, out var p_Pip_Hint); Fx.PlayAt(c_p_Pip_Hint, Instance.transform.position, 0.5f, 0.2f, p_Pip_Hint); }
             });
         }
 
