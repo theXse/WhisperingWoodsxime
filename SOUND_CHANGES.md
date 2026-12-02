@@ -92,3 +92,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 ### Tower, one by one with Xime (2026-12-02)
 - `Pip_Arrive.wav`: Xime's wing-flap recording (Epidemic/Ableton export), trimmed, reverb 1.8 s (wet 0.3), 3.2 s. Plays when Pip flies to the windowsill.
 - `Pip_Whistle_1_1.wav`: Xime's recorded owl call (her 4th take, chosen by her), pitch -2 st, long reverb 2.6 s (4 s total). `Pip.DemonstrateWhistle` plays it; `SecondWhistle` is skipped when these exist (the old 2-note synth whistle overlapped them).
+- `Candle.wav` (new slot): Xime's candle recording (her 2nd take), reverb 1.8 s. `Candle.Extinguish` plays it at pitch 1 / vol 0.45 when the file exists (before: the synth `Pop` at pitch 0.5). Flowers still use `Pop`.
