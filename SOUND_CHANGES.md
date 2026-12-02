@@ -106,3 +106,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - Meditation at the frozen river: `meditateSeconds` 3 → 10 (script default + WhisperingWoods scene), so Xime's Calm pad and the ice cracks have time to sound.
 - New `Meditate_Ice.wav` (60 s loop, v5 after Xime's notes: relaxing, not dark): a few distant winter birds (1–3 chirp phrases, echo on the other side), soft frost shimmers, rare light ice tinkles, a very soft breeze, 4.5 s reverb. FrozenLake plays it while meditating (0.12 → 0.52 with progress; birds softer and first one after 5 s, v6), under the Calm pad; fades out at spring, when the full birdsong comes in.
 - `IceCrack.wav`: the break at spring, made relaxing (v3): slowed 0.7, low-passed 2.2 kHz, a soft low gem chime after it, 4 s dark reverb, 2 s fade, peak -10 dB.
+- Meditation softened again (v7, "suavizar todo"): `Meditate_Ice` low-passed 4.5 kHz, peaks tamed, -3 dB; `IceCrack` low-passed 3.5 kHz, -4 dB.
