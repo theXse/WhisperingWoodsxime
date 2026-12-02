@@ -102,3 +102,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - New `AMB_Nightmare_Animals.wav` (120 s loop): distant animals (fox, deer, horse, birds; Freesound CC0) slowed 0.42–0.7, low-passed, each crossing left↔right with an echo on the other side, heavy reverb. WorldState plays it as another nightmare loop (`nightmareAnimals` = 0.8 × fearSelf, random start).
 - `Yip.wav`, `Snort.wav`, `Chirp.wav`: real animals (fox bark, horse snort, single bird chirp; Freesound CC0) instead of the synth calls. Used by AmbientCalls (nightmare bushes, slowed) and by revealed creatures in the dream.
 - AmbientCalls: nightmare bush calls 0.9 → 0.45 when the animals layer exists.
+- `Levitate_Up.wav` / `Levitate_Tree.wav` v2 (more atmospheric, Xime asked): built from her Teleport swell (+3 st / -5 st, widened) + sparkles + long reverb (3 s / 4 s). Peak -10 dB on purpose ("que no sea tan fuerte").
