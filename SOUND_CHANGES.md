@@ -88,3 +88,6 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `WorldState.nightmareAmbience` 0.4 → 0.9 (the bed was ~-35 dB effective in-game: "falta un ambiente").
 - Breathing no longer constant: volume follows fear (silent below fear 0.35, full at 0.8). `Breathing.wav` low-passed at 2.8 kHz (was "metallic").
 - New random breathing layer `Breath_Layer.wav` (Xime's BREATHING_2, HP 120/LP 3.5 kHz, stereo). WorldState plays it now and then in the nightmare: every 10–25 s it fades in for 7–14 s from a random point of the file (stereo kept: the left↔right movement is her ping-pong delay; no code panning) (`nightmareBreathLayer` = 0.5, scaled by fearSelf). Separate from the fear-driven `Breathing` loop.
+
+### Tower, one by one with Xime (2026-12-02)
+- `Pip_Arrive.wav`: Xime's wing-flap recording (Epidemic/Ableton export), trimmed, reverb 1.8 s (wet 0.3), 3.2 s. Plays when Pip flies to the windowsill.
