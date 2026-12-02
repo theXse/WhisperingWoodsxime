@@ -108,3 +108,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `IceCrack.wav`: the break at spring, made relaxing (v3): slowed 0.7, low-passed 2.2 kHz, a soft low gem chime after it, 4 s dark reverb, 2 s fade, peak -10 dB.
 - Meditation softened again (v7, "suavizar todo"): `Meditate_Ice` low-passed 4.5 kHz, peaks tamed, -3 dB; `IceCrack` low-passed 3.5 kHz, -4 dB.
 - `TrueWizard.wav` final: Epidemic Sound "Magic, Spell, Nostalgic Ethereal Stinger" (chosen and downloaded by Xime with her Epidemic license), leading silence trimmed, slight stereo widening, light reverb, 2.5 s fade, peak -10 dB.
+- `Stream.wav` / `Birdsong.wav` (dream river + spring birds): softer and more atmospheric: low-passed (4.5 / 6 kHz), reverb rendered across the loop point (seamless), birds drift slowly between ears, ~-26 dB RMS.
