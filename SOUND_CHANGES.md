@@ -104,5 +104,5 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - AmbientCalls: nightmare bush calls 0.9 → 0.45 when the animals layer exists.
 - `Levitate_Up.wav` / `Levitate_Tree.wav` v2 (more atmospheric, Xime asked): built from her Teleport swell (+3 st / -5 st, widened) + sparkles + long reverb (3 s / 4 s). Peak -10 dB on purpose ("que no sea tan fuerte").
 - Meditation at the frozen river: `meditateSeconds` 3 → 10 (script default + WhisperingWoods scene), so Xime's Calm pad and the ice cracks have time to sound.
-- New `Meditate_Ice.wav` (60 s loop): frozen-lake atmosphere for the meditation. Ice creaks (Freesound CC0, slowed 0.35–0.75) crossing left↔right with ping-pong delay, soft "frost" shimmers, cold wind moving between ears, 6 s reverb. FrozenLake plays it while meditating (0.25 → 0.6 with progress), under the Calm pad; fades out at spring.
-- `IceCrack.wav`: the break at spring, slowed 0.8 with a 5 s reverb, softer (-8 dB peak).
+- New `Meditate_Ice.wav` (60 s loop): frozen-lake atmosphere for the meditation. Ice creaks (Freesound CC0, slowed 0.35–0.75) crossing left↔right with ping-pong delay, soft "frost" shimmers, a very soft airy breeze (v2: the first wind sounded scary), 6 s reverb. FrozenLake plays it while meditating (0.25 → 0.6 with progress), under the Calm pad; fades out at spring.
+- `IceCrack.wav`: the break at spring, made relaxing (v3): slowed 0.7, low-passed 2.2 kHz, a soft low gem chime after it, 4 s dark reverb, 2 s fade, peak -10 dB.
