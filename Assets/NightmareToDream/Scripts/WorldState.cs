@@ -91,6 +91,8 @@ namespace NightmareToDream
         public float nightmareAmbience = 0.9f;
         [Tooltip("Volume of the random breathing layer in the nightmare (Resources/Audio/Breath_Layer), if that file exists.")]
         public float nightmareBreathLayer = 0.5f;
+        [Tooltip("Volume of the distant animals layer in the nightmare (Resources/Audio/AMB_Nightmare_Animals), if that file exists.")]
+        public float nightmareAnimals = 0.8f;
         [Tooltip("How far the camera draws, in metres (fog hides what lies beyond).")]
         public float viewDistance = 160f;
         public Light moon;
@@ -113,7 +115,7 @@ namespace NightmareToDream
         float strideLeft;
         bool hasStepHead;
 
-        AudioSource breathing, heart, heartFear, birds, nightBed, breathLayer;
+        AudioSource breathing, heart, heartFear, birds, nightBed, breathLayer, animalsBed;
         float breathNext = 8f, breathEnd, breathStart;
         AudioLowPassFilter lowPass;
         Renderer vignette;
@@ -158,6 +160,9 @@ namespace NightmareToDream
             // Random breathing layer: fades in now and then, at a random point of the file (its left/right movement is Xime's ping-pong delay, baked in).
             var breathFile = ProceduralAudio.File("Breath_Layer");
             if (breathFile != null) breathLayer = Fx.Loop(gameObject, breathFile, 0f);
+            // Distant animals moving left/right, far in the woods (Xime asked for an enveloping layer).
+            var animalsFile = ProceduralAudio.File("AMB_Nightmare_Animals");
+            if (animalsFile != null) { animalsBed = Fx.Loop(gameObject, animalsFile, 0f); animalsBed.time = UnityEngine.Random.Range(0f, animalsFile.length - 1f); }
             if (rig != null && rig.Head.GetComponent<Camera>() != null) rig.Head.GetComponent<Camera>().farClipPlane = viewDistance;
 
             ApplyMappings(current);
@@ -264,6 +269,7 @@ namespace NightmareToDream
             }
             if (birds != null) birds.volume = dreamBirdsong * Mathf.Sqrt(blend);   // birds arrive right after the flash
             if (nightBed != null) nightBed.volume = nightmareAmbience * fearSelf;
+            if (animalsBed != null) animalsBed.volume = nightmareAnimals * fearSelf;
             if (breathLayer != null)
             {
                 float now = Time.time;

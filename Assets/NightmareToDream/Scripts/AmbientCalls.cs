@@ -41,7 +41,8 @@ namespace NightmareToDream
                 float d = Vector3.Distance(s.transform.position, rig.Head.position);
                 if (d > 5f && d < 18f && Random.value < 0.5f && d < best) { best = d; from = s.transform.position + Vector3.up * 0.6f; }
             }
-            Fx.PlayAt(clip, from, 0.9f, 1f, Random.Range(0.45f, 0.62f));
+            // Quieter when the distant-animals layer exists, so the single calls don't compete with it.
+            Fx.PlayAt(clip, from, ProceduralAudio.File("AMB_Nightmare_Animals") != null ? 0.45f : 0.9f, 1f, Random.Range(0.45f, 0.62f));
             {
                 var c_p_Bush_Rustle = ProceduralAudio.Slot("Bush_Rustle", ProceduralAudio.Footstep, Random.Range(1.4f, 1.8f), out var p_Bush_Rustle);
                 float bushVol = 0.5f;

@@ -99,3 +99,6 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `Spell_Shake.wav`: Xime's own sound (Ableton export, ~4 s, leading silence trimmed, normalized). Replaced Claude's whoosh options.
 - `Flower.wav` (new slot): from the same Xime recording as `Candle` (her 4th take), +3 st, reverb 1.4 s. `FlowerPicker` plays it (pitch 1, vol 0.4) when you pick a flower, instead of the synth `Pop`.
 - `Guide_Appear.wav`: Xime's sound (her "aparece_guia" export, 7 s), leading silence trimmed, cut to 4.5 s with a 1.2 s fade.
+- New `AMB_Nightmare_Animals.wav` (120 s loop): distant animals (fox, deer, horse, birds; Freesound CC0) slowed 0.42–0.7, low-passed, each crossing left↔right with an echo on the other side, heavy reverb. WorldState plays it as another nightmare loop (`nightmareAnimals` = 0.8 × fearSelf, random start).
+- `Yip.wav`, `Snort.wav`, `Chirp.wav`: real animals (fox bark, horse snort, single bird chirp; Freesound CC0) instead of the synth calls. Used by AmbientCalls (nightmare bushes, slowed) and by revealed creatures in the dream.
+- AmbientCalls: nightmare bush calls 0.9 → 0.45 when the animals layer exists.
