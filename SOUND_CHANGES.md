@@ -96,4 +96,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `Spell_Success.wav`: Xime's sound (was ~5.5 s), cut to 2.4 s with a 1 s fade + light reverb (1.6 s), because it repeats after every tutorial exercise.
 - `Teleport.wav`: Xime's sound (was ~7.5 s), cut to its first 1.3 s (the swell) with a 0.55 s fade + light reverb, ~2.3 s total: it plays on every dream teleport.
 - `Grab_1.wav` + `Release.wav`: from one Xime recording (3 takes). Grab = take 1, 0.6 s + light reverb; Release = her separate "soltar" export (0.7 s + light reverb, quieter than grab). Old Claude `Grab_2` removed (only one grab take now).
-- `Spell_Shake.wav`: new, faster (option A: two quick up/down swishes + gem sparkle, Freesound CC0, ~1.5 s). The previous one was "malo".
+- `Spell_Shake.wav`: Xime's own sound (Ableton export, ~4 s, leading silence trimmed, normalized). Replaced Claude's whoosh options.
