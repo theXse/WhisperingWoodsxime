@@ -95,4 +95,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `Candle.wav` (new slot): Xime's candle recording (her 2nd take), reverb 1.8 s. `Candle.Extinguish` plays it at pitch 1 / vol 0.45 when the file exists (before: the synth `Pop` at pitch 0.5). Flowers still use `Pop`.
 - `Spell_Success.wav`: Xime's sound (was ~5.5 s), cut to 2.4 s with a 1 s fade + light reverb (1.6 s), because it repeats after every tutorial exercise.
 - `Teleport.wav`: Xime's sound (was ~7.5 s), cut to its first 1.3 s (the swell) with a 0.55 s fade + light reverb, ~2.3 s total: it plays on every dream teleport.
-- `Grab_1.wav` + `Release.wav`: from one Xime recording (3 takes). Grab = take 1, 0.6 s + light reverb; Release = take 3, 0.45 s, pitch -3 st, quieter. Old Claude `Grab_2` removed (only one grab take now).
+- `Grab_1.wav` + `Release.wav`: from one Xime recording (3 takes). Grab = take 1, 0.6 s + light reverb; Release = her separate "soltar" export (0.7 s + light reverb, quieter than grab). Old Claude `Grab_2` removed (only one grab take now).
