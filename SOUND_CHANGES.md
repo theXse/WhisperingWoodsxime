@@ -103,3 +103,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `Yip.wav`, `Snort.wav`, `Chirp.wav`: real animals (fox bark, horse snort, single bird chirp; Freesound CC0) instead of the synth calls. Used by AmbientCalls (nightmare bushes, slowed) and by revealed creatures in the dream.
 - AmbientCalls: nightmare bush calls 0.9 → 0.45 when the animals layer exists.
 - `Levitate_Up.wav` / `Levitate_Tree.wav` v2 (more atmospheric, Xime asked): built from her Teleport swell (+3 st / -5 st, widened) + sparkles + long reverb (3 s / 4 s). Peak -10 dB on purpose ("que no sea tan fuerte").
+- Meditation at the frozen river: `meditateSeconds` 3 → 10 (script default + WhisperingWoods scene), so Xime's Calm pad and the ice cracks have time to sound.

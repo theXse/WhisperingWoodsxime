@@ -24,7 +24,7 @@ namespace NightmareToDream
         public GameObject iceCrossing;
         public Transform meditateSpot;
         public float meditateRadius = 6f;
-        public float meditateSeconds = 3f;
+        public float meditateSeconds = 10f;
         public float stillSpeed = 0.25f;
         public Themeable[] blossomTrees;
 

@@ -504553,7 +504553,7 @@ MonoBehaviour:
   iceCrossing: {fileID: 871909648}
   meditateSpot: {fileID: 1345235794}
   meditateRadius: 6
-  meditateSeconds: 3
+  meditateSeconds: 10
   stillSpeed: 0.25
   blossomTrees:
   - {fileID: 832640133}
