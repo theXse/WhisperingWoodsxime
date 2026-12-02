@@ -124,6 +124,8 @@ namespace NightmareToDream
         IEnumerator SecondWhistle()
         {
             yield return new WaitForSeconds(0.45f);
+            // Xime's recorded calls (Pip_Whistle_1_1..) are a whole call each: no second whistle on top.
+            if (ProceduralAudio.Variant("Pip_Whistle_1", 0) != null) yield break;
             { var c_p_Pip_Whistle_2 = ProceduralAudio.Slot("Pip_Whistle_2", ProceduralAudio.Chirp, 2.6f, out var p_Pip_Whistle_2); Fx.PlayAt(c_p_Pip_Whistle_2, transform.position, 0.55f, 0.8f, p_Pip_Whistle_2); }
         }
 
