@@ -98,3 +98,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `Grab_1.wav` + `Release.wav`: from one Xime recording (3 takes). Grab = take 1, 0.6 s + light reverb; Release = her separate "soltar" export (0.7 s + light reverb, quieter than grab). Old Claude `Grab_2` removed (only one grab take now).
 - `Spell_Shake.wav`: Xime's own sound (Ableton export, ~4 s, leading silence trimmed, normalized). Replaced Claude's whoosh options.
 - `Flower.wav` (new slot): from the same Xime recording as `Candle` (her 4th take), +3 st, reverb 1.4 s. `FlowerPicker` plays it (pitch 1, vol 0.4) when you pick a flower, instead of the synth `Pop`.
+- `Guide_Appear.wav`: Xime's sound (Ableton recording "Audio 0003", from Epidemic), first 2.15 s + fade + reverb 1.8 s.
