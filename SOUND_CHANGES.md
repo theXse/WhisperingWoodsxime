@@ -94,3 +94,4 @@ Compiles? **Not yet verified in Unity** – please open the project and check th
 - `Pip_Whistle_1_1.wav`: Xime's recorded owl call (her 4th take, chosen by her), pitch -2 st, long reverb 2.6 s (4 s total). `Pip.DemonstrateWhistle` plays it; `SecondWhistle` is skipped when these exist (the old 2-note synth whistle overlapped them).
 - `Candle.wav` (new slot): Xime's candle recording (her 2nd take), reverb 1.8 s. `Candle.Extinguish` plays it at pitch 1 / vol 0.45 when the file exists (before: the synth `Pop` at pitch 0.5). Flowers still use `Pop`.
 - `Spell_Success.wav`: Xime's sound (was ~5.5 s), cut to 2.4 s with a 1 s fade + light reverb (1.6 s), because it repeats after every tutorial exercise.
+- `Teleport.wav`: Xime's sound (was ~7.5 s), cut to its first 1.3 s (the swell) with a 0.55 s fade + light reverb, ~2.3 s total: it plays on every dream teleport.
