@@ -70,7 +70,7 @@ namespace NightmareToDream
             if (calm == null && meditating) calm = Fx.Loop(gameObject, ProceduralAudio.Calm, 0f);
             if (calm != null) calm.volume = Mathf.MoveTowards(calm.volume, meditating ? 0.12f + 0.25f * Progress : 0f, Time.deltaTime * 0.15f);
             if (iceBed == null && meditating) { var ice = ProceduralAudio.File("Meditate_Ice"); if (ice != null) { iceBed = Fx.Loop(gameObject, ice, 0f); iceBed.time = Random.Range(0f, ice.length - 1f); } }
-            if (iceBed != null) iceBed.volume = Mathf.MoveTowards(iceBed.volume, meditating && !IsSpring ? 0.25f + 0.35f * Progress : 0f, Time.deltaTime * 0.2f);
+            if (iceBed != null) iceBed.volume = Mathf.MoveTowards(iceBed.volume, meditating && !IsSpring ? 0.12f + 0.4f * Progress : 0f, Time.deltaTime * 0.2f);
             if (WorldState.Current != World.Dream || !PlayerAtShore) { stillTime = 0f; return; }
             if (!rig.IsCrouching) { stillTime = 0f; return; }
             stillTime = rig.HeadSpeed < stillSpeed ? stillTime + Time.deltaTime : Mathf.Max(0f, stillTime - Time.deltaTime);
